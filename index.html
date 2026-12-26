@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Operations Console · Eric Pacheco</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
+      Agent Operations Console
+    </div>
+    <a href="https://github.com/Eric-Pacheco95/agent-operations-console">GitHub ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h1>Run overview</h1><p id="mode">Sample workspace · Decisions stay in this tab</p></div>
+    <button id="reset">Reset demo</button>
+  </div>
+  <div id="stats" aria-label="Run summary">
+    <div><span>Needs review</span><b id="waiting">0</b></div>
+    <div><span>Running</span><b id="running">0</b></div>
+    <div><span>Completed</span><b id="completed">0</b></div>
+    <div><span>Tokens</span><b id="tokens">0</b></div>
+  </div>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <div class="grid">
+    <section class="panel runs">
+      <div class="line"><h2>Agent runs</h2><span id="total" class="hint"></span></div>
+      <div id="list"></div>
+    </section>
+    <section class="panel review">
+      <div class="line"><span class="overline" id="agent"></span><span id="state" class="pill"></span></div>
+      <h2 id="task">Select an agent run</h2>
+      <div id="proposal" hidden>
+        <h3>Proposed action</h3>
+        <pre id="payload"></pre>
+        <div class="actions" id="decide">
+          <button class="primary" id="approve">Approve action</button><button id="reject">Reject</button>
+        </div>
+        <p class="hint" id="explanation"></p>
+      </div>
+      <h3 id="activity">Recent activity</h3>
+      <ol id="history"></ol>
+    </section>
+  </div>
+  <details><summary>Connect a Python agent</summary>
+    <p>Start the local console. Point your worker and the dashboard at the same SQLite file. Agents submit an action for review and must claim the approved snapshot before acting.</p>
+    <pre>python ops.py --db runs.sqlite3
+# In a second terminal
+python example.py --db runs.sqlite3</pre>
+  </details>
+  <footer><span>Built by <a href="https://github.com/Eric-Pacheco95">Eric Pacheco</a></span><a href="https://github.com/Eric-Pacheco95/agent-operations-console#quick-start">Run in your environment ↗</a></footer>
+</main>
+</body>
+</html>
