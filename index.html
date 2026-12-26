@@ -29,14 +29,14 @@
     <div><span>Tokens</span><b id="tokens">0</b></div>
   </div>
   <p id="notice" class="notice" role="status" hidden></p>
-  <div class="grid">
+  <div class="grid" id="workspace" aria-busy="true">
     <section class="panel runs">
       <div class="line"><h2>Agent runs</h2><span id="total" class="hint"></span></div>
       <div id="list"></div>
     </section>
     <section class="panel review">
       <div class="line"><span class="overline" id="agent"></span><span id="state" class="pill"></span></div>
-      <h2 id="task">Select an agent run</h2>
+      <h2 id="task"></h2>
       <div id="proposal" hidden>
         <h3>Proposed action</h3>
         <pre id="payload"></pre>

@@ -13,7 +13,7 @@ let rows = [], selected, signature, inFlight=false;
 const labels = {waiting:'Needs review', approved:'Approved', rejected:'Rejected',
   completed:'Completed', running:'Running', failed:'Failed'};
 function badge(node, state) {
-  node.className='pill';
+  node.className=['waiting','rejected','failed'].includes(state)?'pill':'hint';
   node.dataset.state=state;
   node.textContent=labels[state];
 }
@@ -22,7 +22,10 @@ function say(msg) {
   $('notice').hidden=!msg;
 }
 function render() {
+  $('workspace').setAttribute('aria-busy','false');
   const current=rows.find(row=>row.id===selected) || rows[0];
+  const focused=document.activeElement?.closest('#list button')?.dataset.run;
+  const scroll=$('list').scrollTop;
   selected=current?.id;
   for (const state of ['waiting','running','completed'])
     $(state).textContent=rows.filter(row=>row.state===state).length;
@@ -37,10 +40,13 @@ function render() {
     task.textContent=row.task;
     head.className='line';head.append(agent,state);
     button.append(head,task);
+    button.dataset.run=row.id;
     button.setAttribute('aria-pressed',String(row===current));
     button.onclick=()=>{selected=row.id;say('');render();};
     $('list').append(button);
+    if (button.dataset.run===focused) button.focus({preventScroll:true});
   }
+  $('list').scrollTop=scroll;
   $('proposal').hidden=!current?.proposal;
   $('state').hidden=!current;
   $('history').replaceChildren();
@@ -73,10 +79,14 @@ async function refresh() {
     const response=await fetch('/api/runs',{cache:'no-store'});
     if (!response.ok) throw new Error();
     const data=await response.json();
+    $('workspace').hidden=false;
     const next=JSON.stringify(data);
     if (next!==signature) {rows=data;signature=next;render();}
     if ($('notice').textContent.startsWith('Disconnected')) say('');
-  } catch {say('Disconnected. Check the local server.');}
+  } catch {
+    say('Disconnected. Check the local server.');
+    if (!signature) $('workspace').hidden=true;
+  }
   finally {inFlight=false;}
 }
 
